@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>বিকাশ অ্যাপ</title>
+<style>
+* {margin:0; padding:0; box-sizing:border-box; font-family:'Arial',sans-serif;}
+body {background:#f2f2f2;}
+button{cursor:pointer;}
+
+/* Login Page */
+#loginPage {display:flex; justify-content:center; align-items:center; height:100vh; background:linear-gradient(135deg,#1e90ff,#00bfff); color:#fff; flex-direction:column; transition:0.3s;}
+#loginPage h2 {margin-bottom:25px; font-size:28px; text-shadow:1px 1px 3px rgba(0,0,0,0.3);}
+#loginPage input {padding:12px; margin:8px 0; width:280px; border:none; border-radius:8px; font-size:16px;}
+#loginPage button {padding:12px 25px; margin-top:12px; border:none; border-radius:8px; background:#ffcb05; color:#000; font-weight:bold; font-size:16px; transition:0.2s;}
+#loginPage button:hover{background:#ffc107;}
+
+/* Dashboard */
+#dashboard {display:none; flex-direction:column; height:100vh; background:#f2f2f2;}
+
+/* Header */
+header {display:flex; align-items:center; justify-content:space-between; padding:12px 15px; background:#1e90ff; color:#fff; box-shadow:0 2px 5px rgba(0,0,0,0.2);}
+header .left {display:flex; align-items:center;}
+header img {width:50px; height:50px; border-radius:50%; cursor:pointer; border:2px solid #fff;}
+header .username {margin-left:12px; font-weight:bold; font-size:18px; text-shadow:1px 1px 2px rgba(0,0,0,0.2);}
+header button {margin-left:12px; padding:6px 12px; border:none; border-radius:5px; background:#ffcb05; color:#000; font-weight:bold; transition:0.2s;}
+header button:hover{background:#ffc107;}
+header .right i {font-size:24px; cursor:pointer; transition:0.2s;}
+header .right i:hover{color:#ffcb05;}
+
+/* Main Buttons Grid */
+.main-buttons {display:grid; grid-template-columns:repeat(3,1fr); gap:18px; padding:18px;}
+.main-buttons button {display:flex; flex-direction:column; align-items:center; justify-content:center; padding:18px; background:#fff; border:none; border-radius:50%; box-shadow:0 3px 8px rgba(0,0,0,0.15); transition:0.3s;}
+.main-buttons button:hover{transform:translateY(-5px); box-shadow:0 6px 12px rgba(0,0,0,0.2);}
+.main-buttons button i {font-size:28px; margin-bottom:6px; color:#1e90ff; transition:0.3s;}
+.main-buttons button span {font-weight:bold; font-size:14px; color:#333; text-align:center;}
+
+/* More button */
+.more-btn {text-align:center; margin:14px 0;}
+.more-btn button {padding:10px 18px; border:none; border-radius:6px; background:#1e90ff; color:#fff; font-weight:bold; font-size:15px; transition:0.2s;}
+.more-btn button:hover{background:#187bcd;}
+
+/* Banner carousel */
+.banner {margin:12px; border-radius:12px; overflow:hidden; box-shadow:0 3px 8px rgba(0,0,0,0.15);}
+.banner img {width:100%; display:block; border-radius:12px; transition:0.5s;}
+
+/* Bottom nav */
+nav {position:fixed; bottom:0; left:0; width:100%; background:#fff; display:flex; justify-content:space-around; align-items:center; padding:12px 0; box-shadow:0 -2px 8px rgba(0,0,0,0.15);}
+nav i {font-size:26px; color:#1e90ff; transition:0.2s;}
+nav i:hover{color:#ffcb05;}
+
+/* Profile Modal */
+#profileModal {display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.6); justify-content:center; align-items:center; animation:fadeIn 0.3s;}
+@keyframes fadeIn{from{opacity:0;} to{opacity:1;}}
+#profileModal .modal-content {background:#fff; padding:22px; border-radius:12px; width:90%; max-width:400px; text-align:center; box-shadow:0 3px 12px rgba(0,0,0,0.2);}
+#profileModal input {margin:10px 0; padding:12px; width:90%; border-radius:6px; border:1px solid #ccc; font-size:15px;}
+#profileModal button {margin-top:12px; padding:10px 18px; border:none; border-radius:6px; background:#1e90ff; color:#fff; font-weight:bold; font-size:15px; transition:0.2s;}
+#profileModal button:hover{background:#187bcd;}
+#profileModal .cancel-btn{background:#ccc; color:#000; margin-top:6px;}
+#profileModal .cancel-btn:hover{background:#999;}
+</style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+<!-- Login Page -->
+<div id="loginPage">
+    <h2>লগইন</h2>
+    <input type="text" id="username" placeholder="নাম্বার লিখুন (017xxxxxxx)">
+    <input type="password" id="password" placeholder="পাসওয়ার্ড">
+    <button onclick="login()">লগইন</button>
+</div>
+
+<!-- Dashboard -->
+<div id="dashboard">
+    <header>
+        <div class="left">
+            <img src="https://via.placeholder.com/50" id="profilePic" alt="Profile" onclick="openProfile()">
+            <div class="username" id="displayName">User</div>
+            <button onclick="showBalance()">ব্যালেন্স দেখুন</button>
+        </div>
+        <div class="right">
+            <i class="fas fa-bell"></i>
+        </div>
+    </header>
+
+    <div class="main-buttons">
+        <button onclick="sendMoney()">
+            <i class="fas fa-paper-plane"></i>
+            <span>টাকা পাঠান</span>
+        </button>
+        <button onclick="recharge()">
+            <i class="fas fa-mobile-alt"></i>
+            <span>মোবাইল রিচার্জ</span>
+        </button>
+        <button onclick="cashOut()">
+            <i class="fas fa-money-bill-wave"></i>
+            <span>ক্যাশ আউট</span>
+        </button>
+        <button onclick="payBill()">
+            <i class="fas fa-file-invoice"></i>
+            <span>বিল পরিশোধ</span>
+        </button>
+        <button onclick="addMoney()">
+            <i class="fas fa-wallet"></i>
+            <span>টাকা যোগ করুন</span>
+        </button>
+        <button onclick="tenespar()">
+            <i class="fas fa-coins"></i>
+            <span>Tenespar</span>
+        </button>
+    </div>
+
+    <div class="more-btn">
+        <button onclick="alert('আরও দেখুন')">আরও দেখুন</button>
+    </div>
+
+    <div class="banner">
+        <img src="https://via.placeholder.com/400x150?text=Promotional+Banner+1" id="bannerImg">
+    </div>
+
+    <nav>
+        <i class="fas fa-home" title="Home"></i>
+        <i class="fas fa-qrcode" title="QR Scan"></i>
+        <i class="fas fa-search" title="Search"></i>
+        <i class="fas fa-inbox" title="Inbox"></i>
+        <i class="fas fa-sign-out-alt" onclick="logout()" title="Logout"></i>
+    </nav>
+</div>
+
+<!-- Profile Modal -->
+<div id="profileModal">
+    <div class="modal-content">
+        <h3>প্রোফাইল আপডেট</h3>
+        <input type="text" id="newName" placeholder="নাম পরিবর্তন করুন">
+        <input type="email" id="newEmail" placeholder="ইমেইল পরিবর্তন করুন">
+        <input type="text" id="newAddress" placeholder="ঠিকানা পরিবর্তন করুন">
+        <input type="file" id="newPic" accept="image/*">
+        <button onclick="updateProfile()">আপডেট</button>
+        <button class="cancel-btn" onclick="closeProfile()">বাতিল</button>
+    </div>
+</div>
+
+<script>
+// Users database
+let users = {};
+let currentUser = null;
+
+// Transaction history
+let transactionHistory = [];
+
+// Banner carousel
+let banners = [
+    "https://via.placeholder.com/400x150?text=Promotional+Banner+1",
+    "https://via.placeholder.com/400x150?text=Promotional+Banner+2",
+    "https://via.placeholder.com/400x150?text=Promotional+Banner+3"
+];
+let bannerIndex = 0;
+setInterval(() => {
+    bannerIndex = (bannerIndex + 1) % banners.length;
+    document.getElementById('bannerImg').src = banners[bannerIndex];
+}, 3000);
+
+// Login function
+function login(){
+    let userNumber = document.getElementById('username').value.trim();
+    if(!userNumber){ alert("দয়া করে নাম্বার লিখুন।"); return; }
+    if(!users[userNumber]){
+        users[userNumber] = {name: "User"+(Object.keys(users).length+1), balance: 5000};
+        alert("নতুন অ্যাকাউন্ট তৈরি হয়েছে। ডিফল্ট ব্যালেন্স: ৳5000");
+    }
+    currentUser = userNumber;
+    document.getElementById('loginPage').style.display='none';
+    document.getElementById('dashboard').style.display='flex';
+    document
